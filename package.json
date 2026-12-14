@@ -1,0 +1,25 @@
+{
+  "name": "web_udefined",
+  "version": "1.0.0",
+  "description": "**วิธีที่ 1 (แนะนำ):** ดับเบิลคลิก `start-server.bat`\r → เบราว์เซอร์จะเปิด http://localhost:8080 ให้อัตโนมัติ\r → ถ้าจะหยุด ให้ปิดหน้าต่างดำ หรือกด `Ctrl+C`",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite website_blog --open"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ppggez/Web-udefined.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ppggez/Web-udefined/issues"
+  },
+  "homepage": "https://github.com/Ppggez/Web-udefined#readme",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
