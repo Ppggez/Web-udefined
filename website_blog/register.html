@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="แบบฟอร์มลงทะเบียนเข้าร่วมค่าย Udefined Tech Academy">
+  <title>สมัครเข้าร่วมค่าย | Udefined Tech Academy</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+
+  <!-- ใช้ CSS เดิมของเว็บไซต์ เพื่อคง Header, Banner, Footer และ Layout -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- สไตล์เฉพาะหน้าแบบฟอร์ม (ใช้ร่วมกับ quotation.html) -->
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Udefined Tech Academy หน้าแรก">
+        <img src="images/logo.jpg" alt="" class="brand-logo">
+        <span class="brand-name">UDEFINED <small>TECH ACADEMY</small></span>
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+          <a href="index.html">หน้าแรก</a>
+          <a href="index.html#activity-camps">ค่ายกิจกรรม</a>
+          <a href="ebook.html">E-Book</a>
+          <a href="about-us.html">เกี่ยวกับเรา</a>
+          <a href="quotation.html">ขอใบเสนอราคา</a>
+          <a class="nav-cta active" href="register.html" aria-current="page">สมัครเข้าร่วม</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner form-banner">
+      <div class="container page-banner-inner">
+        <div>
+          <p class="eyebrow eyebrow-light">JOIN THE EXPERIENCE</p>
+          <h1>เริ่มต้นเส้นทาง<br><span>การเรียนรู้ของคุณ</span></h1>
+          <p>กรอกข้อมูลผู้สมัครและผู้ปกครองให้ครบถ้วน<br>ทีมงานจะติดต่อกลับเพื่อแจ้งรายละเอียดกิจกรรม</p>
+        </div>
+        <div class="page-banner-mark">สมัครเข้าร่วมค่าย<span>.</span></div>
+      </div>
+    </section>
+
+    <section class="container form-layout reg-layout">
+      <!-- แถบด้านซ้าย: ใช้ Layout เดิม -->
+      <aside class="form-aside">
+        <p class="eyebrow">REGISTRATION</p>
+        <h2>สมัครเข้าร่วมค่าย</h2>
+        <p>กรอกข้อมูลให้ครบถ้วน เพื่อให้ทีมงานสามารถประสานงานและดูแลผู้เข้าร่วมได้อย่างเหมาะสม</p>
+
+        <div class="aside-step">
+          <span>01</span>
+          <div>
+            <strong>กรอกข้อมูลนักเรียน</strong>
+            <small>ข้อมูลส่วนตัว โรงเรียน และระดับชั้น</small>
+          </div>
+        </div>
+        <div class="aside-step">
+          <span>02</span>
+          <div>
+            <strong>กรอกข้อมูลผู้ปกครอง</strong>
+            <small>สำหรับติดต่อและประสานงาน</small>
+          </div>
+        </div>
+        <div class="aside-step">
+          <span>03</span>
+          <div>
+            <strong>ส่งแบบฟอร์ม</strong>
+            <small>ทีมงานตรวจสอบและติดต่อกลับ</small>
+          </div>
+        </div>
+
+        <div class="aside-contact">
+          <span>ต้องการสอบถามโดยตรง</span>
+          <a href="mailto:udefined.ac@gmail.com">
+            udefined.ac@gmail.com ↗</a>
+          <a href="tel:0655916947">065-591-6947 ↗</a>
+        </div>
+      </aside>
+
+      <!-- ฟอร์มด้านขวา -->
+      <div class="form-panel reg-form-panel">
+        <div class="form-panel-heading">
+          <div>
+            <p class="eyebrow">YOUR DETAILS</p>
+            <h2>แบบฟอร์มลงทะเบียน</h2>
+            <p class="reg-intro">กรุณากรอกข้อมูลให้ครบถ้วน ช่องที่มีเครื่องหมาย <b>*</b> จำเป็นต้องกรอก</p>
+          </div>
+          <span class="required-note">* จำเป็นต้องกรอก</span>
+        </div>
+
+        <form id="registrationForm" class="professional-form reg-form" action="#" method="post">
+          <!-- SECTION 1: STUDENT -->
+          <section class="reg-section" aria-labelledby="studentSectionTitle">
+            <div class="reg-section-heading">
+              <span class="reg-section-number">01</span>
+              <div>
+                <h3 id="studentSectionTitle">ข้อมูลนักเรียน</h3>
+                <p>ข้อมูลของผู้เข้าร่วมกิจกรรม</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="campChoice">ค่ายกิจกรรม</label>
+              <select id="campChoice" name="campChoice">
+                <option value="SUT Camp" selected>SUT Camp</option>
+                <option value="AI & Data Science">AI &amp; Data Science</option>
+                <option value="Arduino Simulator / Robotic Coding">Arduino Simulator / Robotic Coding</option>
+                <option value="Workshop 3D Printing">Workshop 3D Printing</option>
+                <option value="KKBS Camp">KKBS Camp</option>
+                <option value="Summer Camp Japan">Summer Camp Japan (Northern Roboding Challenge 2026)</option>
+                <option value="ยังไม่แน่ใจ / ขอคำแนะนำ">ยังไม่แน่ใจ / ขอคำแนะนำ</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>ชื่อ-นามสกุล (ชื่อนักเรียน) <span>*</span></label>
+              <div class="reg-name-grid">
+                <div>
+                  <input id="studentFirstName" name="studentFirstName" type="text" autocomplete="given-name" placeholder="ชื่อ" aria-label="ชื่อนักเรียน" required>
+                  <small>First name</small>
+                </div>
+                <div>
+                  <input id="studentLastName" name="studentLastName" type="text" autocomplete="family-name" placeholder="นามสกุล" aria-label="นามสกุลนักเรียน" required>
+                  <small>Last name</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="reg-field-grid">
+              <div class="form-field">
+                <label for="studentAge">อายุ</label>
+                <input id="studentAge" name="studentAge" type="number" min="1" max="100" inputmode="numeric" placeholder="ระบุอายุ">
+              </div>
+              <div class="form-field">
+                <label for="school">โรงเรียน</label>
+                <input id="school" name="school" type="text" autocomplete="organization" placeholder="ชื่อโรงเรียน">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="level">ระดับชั้น</label>
+              <select id="level" name="level">
+                <option value="มัธยมศึกษาปีที่ 1" selected>มัธยมศึกษาปีที่ 1</option>
+                <option value="มัธยมศึกษาปีที่ 2">มัธยมศึกษาปีที่ 2</option>
+                <option value="มัธยมศึกษาปีที่ 3">มัธยมศึกษาปีที่ 3</option>
+                <option value="มัธยมศึกษาปีที่ 4">มัธยมศึกษาปีที่ 4</option>
+                <option value="มัธยมศึกษาปีที่ 5">มัธยมศึกษาปีที่ 5</option>
+                <option value="มัธยมศึกษาปีที่ 6">มัธยมศึกษาปีที่ 6</option>
+                <option value="ปวช.">ปวช.</option>
+                <option value="ปวส.">ปวส.</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="studentEmail">Email (อีเมลนักเรียน) <span>*</span></label>
+              <input id="studentEmail" name="studentEmail" type="email" autocomplete="email" placeholder="student@example.com" required>
+            </div>
+
+            <div class="form-field">
+              <label for="healthInfo">โรคประจำตัว / อาหารที่แพ้</label>
+              <textarea id="healthInfo" name="healthInfo" rows="3" placeholder="ระบุโรคประจำตัวหรืออาหารที่แพ้ (ถ้ามี)"></textarea>
+              <small class="reg-help">โปรดระบุข้อมูลที่ทีมงานควรทราบเพื่อการดูแลระหว่างเข้าร่วมกิจกรรม</small>
+            </div>
+
+            <div class="form-field">
+              <label for="techExperience">ประสบการณ์ด้านเทคโนโลยี</label>
+              <textarea id="techExperience" name="techExperience" rows="3" placeholder="เคยเรียนหรือทำกิจกรรมด้านเทคโนโลยีอะไรมาบ้าง (ถ้ามี)"></textarea>
+              <small class="reg-help">เช่น เขียนโปรแกรม ใช้งาน Arduino ออกแบบ 3D หรือประกอบหุ่นยนต์</small>
+            </div>
+
+            <div class="form-field">
+              <label for="studentNote">หมายเหตุ</label>
+              <textarea id="studentNote" name="studentNote" rows="3" placeholder="ข้อมูลเพิ่มเติมที่ต้องการแจ้งให้ทีมงานทราบ"></textarea>
+              <small class="reg-help">ข้อมูลเพิ่มเติมเกี่ยวกับการสมัคร</small>
+            </div>
+          </section>
+
+          <!-- SECTION 2: PARENT / GUARDIAN -->
+          <section class="reg-section" aria-labelledby="guardianSectionTitle">
+            <div class="reg-section-heading">
+              <span class="reg-section-number">02</span>
+              <div>
+                <h3 id="guardianSectionTitle">ข้อมูลผู้ปกครอง</h3>
+                <p>ข้อมูลสำหรับติดต่อกลับและประสานงาน</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>ชื่อ-นามสกุล (ผู้ปกครอง) <span>*</span></label>
+              <div class="reg-name-grid">
+                <div>
+                  <input id="guardianFirstName" name="guardianFirstName" type="text" autocomplete="given-name" placeholder="ชื่อ" aria-label="ชื่อผู้ปกครอง" required>
+                  <small>First name</small>
+                </div>
+                <div>
+                  <input id="guardianLastName" name="guardianLastName" type="text" autocomplete="family-name" placeholder="นามสกุล" aria-label="นามสกุลผู้ปกครอง" required>
+                  <small>Last name</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="relationship">ความสัมพันธ์</label>
+              <select id="relationship" name="relationship">
+                <option value="บิดา" selected>บิดา</option>
+                <option value="มารดา">มารดา</option>
+                <option value="พี่ / น้อง">พี่ / น้อง</option>
+                <option value="ญาติ">ญาติ</option>
+                <option value="ผู้ดูแล">ผู้ดูแล</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </div>
+
+            <div class="reg-field-grid">
+              <div class="form-field">
+                <label for="guardianPhone">เบอร์โทรศัพท์</label>
+                <input id="guardianPhone" name="guardianPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0812345678">
+              </div>
+              <div class="form-field">
+                <label for="guardianEmail">Email (ผู้ปกครอง) <span>*</span></label>
+                <input id="guardianEmail" name="guardianEmail" type="email" autocomplete="email" placeholder="parent@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="guardianAddress">ที่อยู่</label>
+              <textarea id="guardianAddress" name="guardianAddress" rows="3" autocomplete="street-address" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด และรหัสไปรษณีย์"></textarea>
+            </div>
+          </section>
+
+          <label class="consent-line reg-consent">
+            <input type="checkbox" name="consent" value="ยินยอม" required>
+            <span>ยินยอมให้ใช้ข้อมูลที่กรอกเพื่อการติดต่อและประสานงานเกี่ยวกับการเข้าร่วมกิจกรรมนี้ <b>*</b></span>
+          </label>
+
+
+          <div class="form-submit-area">
+            <p>กรุณาตรวจสอบข้อมูลให้ถูกต้องก่อนส่งแบบฟอร์ม</p>
+            <button class="button button-primary form-submit" type="submit" id="registerSubmit">
+              ส่งใบสมัคร <span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-disclaimer">ข้อมูลของคุณจะถูกส่งไปยังทีมงาน Udefined Tech Academy เพื่อใช้ติดต่อและประสานงานการเข้าร่วมกิจกรรมเท่านั้น</p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <img src="images/logo.jpg" alt="" class="brand-logo">
+        <span class="brand-name">UDEFINED <small>TECH ACADEMY</small></span>
+      </a>
+      <p>© <span id="year">2026</span> Udefined Tech Academy. All rights reserved.</p>
+      <a href="#top" class="to-top">กลับขึ้นด้านบน ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

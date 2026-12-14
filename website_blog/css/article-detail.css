@@ -1,0 +1,231 @@
+/* =========================================================
+   UDEFINED TECH ACADEMY
+   ARTICLE DETAIL PAGE
+   ใช้ตัวแปรสีจาก style.css เพื่อให้โทนเดียวกับทุกหน้า
+   ========================================================= */
+
+/* MAIN */
+.article-detail-page {
+  background: var(--bg-page);
+  padding: 56px 20px 90px;
+}
+
+.article-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 52px 64px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* BREADCRUMB */
+.article-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.article-breadcrumb a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.article-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* HEADING */
+.article-detail-heading {
+  margin-bottom: 32px;
+}
+
+.detail-category {
+  display: inline-block;
+  padding: 8px 13px;
+  color: var(--orange);
+  background: var(--orange-soft);
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.detail-category:empty {
+  display: none;
+}
+
+.detail-subtitle {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.article-detail-heading h1 {
+  margin: 12px 0 18px;
+  color: var(--ink);
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.45;
+}
+
+.detail-excerpt {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* IMAGE */
+.article-detail-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  margin: 32px 0 44px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--bg-elevated), var(--bg-soft));
+}
+
+.article-detail-image::before,
+.article-detail-image::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.article-detail-image::before {
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.article-detail-image::after {
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.article-detail-image span {
+  position: relative;
+  z-index: 1;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* เมื่อมีรูปจริง ซ่อนลายวงกลมและป้ายข้อความ */
+.article-detail-image.has-image::before,
+.article-detail-image.has-image::after,
+.article-detail-image.has-image span {
+  display: none;
+}
+
+/* ARTICLE BODY */
+.article-detail-body {
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 2;
+}
+
+.article-detail-body h2 {
+  margin: 38px 0 14px;
+  color: var(--ink);
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.article-detail-body h2:first-child {
+  margin-top: 0;
+}
+
+.article-detail-body p {
+  margin: 0 0 22px;
+}
+
+.article-detail-body a {
+  color: var(--orange);
+}
+
+/* FOOTER */
+.article-detail-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.article-detail-footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.article-detail-footer span {
+  color: var(--muted-light);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.article-detail-footer a {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* CTA */
+.article-detail-cta {
+  padding: 75px 20px;
+  text-align: center;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.article-cta-inner {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.article-cta-inner > span {
+  color: var(--orange);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.article-cta-inner h2 {
+  margin: 20px 0 12px;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.article-cta-inner p {
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .article-detail-page { padding: 32px 14px 56px; }
+  .article-detail-container { padding: 32px 22px; }
+  .article-detail-image { min-height: 220px; }
+  .article-detail-heading h1 { font-size: 27px; }
+  .article-detail-body { font-size: 15px; }
+  .article-detail-body h2 { font-size: 20px; }
+  .article-detail-footer { flex-direction: column; align-items: flex-start; }
+  .article-cta-inner h2 { font-size: 23px; }
+}

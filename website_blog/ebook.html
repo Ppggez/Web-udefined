@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08101e" />
+  <title>E-Book คลังความรู้เทคโนโลยี | Udefined Tech Academy</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg" />
+
+  <!-- ฟอนต์เดียวกับธีมหลักของเว็บ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- โหลด Tailwind CSS โดยรีแมปสีและฟอนต์ให้ตรงกับธีม Udefined -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    corePlugins: {
+      container: false
+    },
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'Tahoma', 'sans-serif'],
+          display: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'sans-serif'],
+        },
+        colors: {
+          netflix: {
+            bg: '#08101e',
+            surface: '#0d182b',
+            card: '#111f36',
+            red: '#f97316',
+            redHover: '#ea580c',
+          },
+          tech: {
+            cyan: '#4f8bff',
+            amber: '#fb923c',
+          }
+        }
+      }
+    }
+  };
+</script>
+
+  <!-- โหลดสไตล์หลักของเว็บ + สไตล์เฉพาะหน้า E-Book -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/ebook.css" />
+</head>
+<body id="top" class="font-sans antialiased selection:bg-netflix-red selection:text-white">
+
+  <!-- =====================================================================
+       1. NAVBAR (Sticky Glassmorphism เหมือนเว็บเดิม + รองรับมือถือ)
+  ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Udefined Tech Academy หน้าแรก">
+        <img src="images/logo.jpg" alt="" class="brand-logo">
+        <span class="brand-name">UDEFINED <small>TECH ACADEMY</small></span>
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+          <a href="index.html">หน้าแรก</a>
+          <a href="index.html#activity-camps">ค่ายกิจกรรม</a>
+          <a class="active" href="ebook.html" aria-current="page">E-Book</a>
+          <a href="about-us.html">เกี่ยวกับเรา</a>
+          <a href="quotation.html">ขอใบเสนอราคา</a>
+          <a class="nav-cta" href="register.html">สมัครเข้าร่วม</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SPOTLIGHT (แบนเนอร์เรื่องเด่นสไตล์ Netflix)
+  ====================================================================== -->
+ 
+  <section id="heroSpotlight" class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-[#07080c] selection:bg-tech-cyan/30 selection:text-white">
+  
+  <!-- Layer 1: Dynamic Theme Glow (เชื่อมกับ JS เดิมผ่าน id="heroBgGlow") -->
+  <div id="heroBgGlow" class="absolute inset-0 pointer-events-none transition-all duration-1000 ease-out"
+    style="background: radial-gradient(circle at 75% 35%, rgba(0, 210, 255, 0.22), transparent 52%), radial-gradient(circle at 18% 20%, rgba(229, 9, 20, 0.22), transparent 48%), linear-gradient(180deg, #07080c 0%, #0d1018 60%, #07080c 100%);">
+  </div>
+
+  <!-- Layer 2: Architectural Perspective Grid + Radial Fade -->
+  <div class="hero-grid-bg absolute inset-0 pointer-events-none opacity-40"></div>
+
+  <!-- Layer 3: Subtle Film Grain (ทำให้สี Gradient ดูนุ่มแบบงาน Cinema) -->
+  <div class="hero-noise-overlay absolute inset-0 pointer-events-none opacity-[0.04] mix-blend-overlay"></div>
+
+  <!-- Layer 4: Top Ambient Rim Light -->
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      
+      <!-- ฝั่งซ้าย: รายละเอียด E-Book เด่น -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left order-2 lg:order-1">
+        
+        <!-- Luminous Status Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-xl shadow-[0_0_30px_-5px_rgba(229,9,20,0.45),inset_0_1px_0_rgba(255,255,255,0.15)]">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-netflix-red opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-netflix-red shadow-[0_0_8px_#e50914]"></span>
+          </span>
+          <span id="heroBadge" class="text-xs sm:text-sm font-semibold tracking-wide bg-gradient-to-r from-rose-200 via-white to-rose-200 bg-clip-text text-transparent">
+            ขายดีอันดับ 1 • ฉบับปรับปรุง 2026
+          </span>
+        </div>
+
+        <!-- ชื่อหนังสือ (Editorial Gradient Typography) -->
+        <h1 id="heroTitle" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight bg-gradient-to-b from-white via-white to-gray-400 bg-clip-text text-transparent drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          Python Coding สำหรับผู้เริ่มต้น
+        </h1>
+
+        <!-- คำโปรย -->
+        <p id="heroDesc" class="text-gray-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
+          ปูพื้นฐานการเขียนโปรแกรมภาษา Python ตั้งแต่ศูนย์จนสร้างโปรเจกต์จริงได้ พร้อมแบบฝึกหัดและซอร์สโค้ดครบทุกบท เหมาะสำหรับนักเรียนและผู้เริ่มต้นสายเทค
+        </p>
+
+        <!-- Glass Metadata Bar -->
+        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-xs sm:text-sm text-gray-200">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04]">
+            <svg class="w-4 h-4 text-tech-cyan drop-shadow-[0_0_6px_rgba(0,210,255,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span id="heroPages" class="font-medium">168 หน้า (PDF สีทั้งเล่ม)</span>
+          </span>
+          
+          <span class="hidden sm:block w-px h-4 bg-white/10"></span>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04]">
+            <svg class="w-4 h-4 text-tech-amber drop-shadow-[0_0_6px_rgba(245,158,11,0.6)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <span id="heroRating" class="font-medium">4.9 (128 รีวิว)</span>
+          </span>
+
+          <span id="heroCategory" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-tech-cyan/15 border border-tech-cyan/30 text-tech-cyan font-semibold tracking-wide shadow-[0_0_15px_-3px_rgba(0,210,255,0.3)]">
+            Programming
+          </span>
+        </div>
+
+        <!-- ราคาโปรโมชัน (Luxury Pricing Showcase) -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <div class="flex items-baseline gap-3">
+            <span id="heroPrice" class="font-display font-black text-4xl sm:text-5xl tracking-tight text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.2)]">
+              ฿299
+            </span>
+            <span id="heroOriginalPrice" class="text-lg sm:text-xl text-gray-500 line-through decoration-gray-600/80">
+              ฿590
+            </span>
+          </div>
+          <span id="heroDiscount" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs sm:text-sm font-bold border border-emerald-400/30 shadow-[0_0_20px_-4px_rgba(16,185,129,0.4)]">
+            ประหยัด 49%
+          </span>
+        </div>
+
+        <!-- ปุ่ม Action หลัก (Shimmer Primary + Frosted Secondary) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <button id="heroPreviewBtn" type="button" class="hero-btn-shimmer group relative w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-black font-display font-bold text-base flex items-center justify-center gap-2.5 overflow-hidden shadow-[0_0_40px_-8px_rgba(255,255,255,0.45)] hover:shadow-[0_0_50px_-5px_rgba(255,255,255,0.65)] hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98]">
+            <svg class="w-5 h-5 fill-current transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>อ่านตัวอย่างฟรี (4 หน้า)</span>
+          </button>
+
+          <button id="heroDetailBtn" type="button" class="group w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-display font-semibold text-base border border-white/15 hover:border-white/30 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-center gap-2.5 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98]">
+            <svg class="w-5 h-5 text-gray-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>ดูสารบัญ &amp; สั่งซื้อ</span>
+          </button>
+        </div>
+
+        <!-- ปุ่มสลับเล่มบน Hero -->
+        <div class="pt-5 flex items-center justify-center lg:justify-start gap-3">
+          <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">เลือกดูเล่มเด่น</span>
+          <span class="w-6 h-px bg-white/15"></span>
+          <div id="heroSwitcherDots" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- ฝั่งขวา: แท่นจัดแสดงปกหนังสือ 3D ระดับ Museum -->
+      <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+        <div class="hero-stage relative flex items-center justify-center py-6 sm:py-10">
+          
+          <!-- Ambient Halo หลังปกหนังสือ -->
+          <div class="hero-book-halo absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full pointer-events-none"></div>
+
+          <!-- วงแหวนแสง Orbit บางๆ ด้านหลัง -->
+          <div class="absolute w-[122%] aspect-square rounded-full border border-white/[0.06] pointer-events-none"></div>
+          <div class="absolute w-[148%] aspect-square rounded-full border border-dashed border-white/[0.04] pointer-events-none"></div>
+
+          <!-- 3D Book Wrapper -->
+          <div id="heroBookTilt" class="book-3d-stage relative z-10">
+            <div class="book-3d-object relative group cursor-pointer" onclick="openSampleReader(currentHeroId)" title="คลิกเพื่ออ่านตัวอย่างฟรี">
+              
+              <!-- ขอบกระดาษหนา 3D ด้านขวา -->
+              <div class="book-pages-edge"></div>
+
+              <!-- ตัวปกหนังสือหลัก (JS เดิมเรนเดอร์ข้างในนี้) -->
+              <div id="heroBookCover" class="book-cover-surface relative w-56 sm:w-64 md:w-[296px] aspect-[3/4] rounded-r-2xl rounded-l-[5px] overflow-hidden select-none border border-white/20">
+                <!-- เนื้อหาปกจะถูกเรนเดอร์ด้วย JS -->
+              </div>
+
+              <!-- สันหนังสือ + แสงเงาตกกระทบพลาสติกเคลือบปก (Overlay ทับหน้าปก) -->
+              <div class="book-spine-crease pointer-events-none"></div>
+              <div class="book-gloss-sheen pointer-events-none"></div>
+            </div>
+
+            <!-- เงาตกกระทบพื้นจริงใต้หนังสือ -->
+            <div class="book-floor-shadow pointer-events-none"></div>
+          </div>
+
+          <!-- Floating Glass Card ซ้ายบน -->
+          <div class="hero-float-slow hidden sm:flex items-center gap-2.5 absolute -left-8 top-10 z-20 px-3.5 py-2.5 rounded-2xl bg-[#111420]/80 border border-white/15 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.15)] pointer-events-none">
+            <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-tech-cyan/15 text-tech-cyan border border-tech-cyan/30">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </span>
+            <div class="text-left leading-tight">
+              <p class="text-[11px] text-gray-400">แถมฟรีในเล่ม</p>
+              <p class="text-xs font-bold text-white">Source Code ครบทุกบท</p>
+            </div>
+          </div>
+
+          <!-- Floating Glass Card ขวาล่าง -->
+          <div class="hero-float-delayed hidden sm:flex items-center gap-2 absolute -right-6 bottom-12 z-20 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl shadow-[0_15px_35px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+            <span class="text-xs font-semibold text-white">คลิกที่ปกเพื่อลองอ่านฟรี</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+  <!-- =====================================================================
+       3. โซนเลือก E-BOOK ทั้งหมด 4 เล่ม (Netflix-Style Grid + Mobile Swipe)
+  ====================================================================== -->
+  <main class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-14 md:pt-20 pb-24">
+    <!-- หัวข้อโซน + ตัวกรองหมวดหมู่ -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="flex items-center gap-2 text-netflix-red text-xs font-bold uppercase tracking-widest mb-3">
+          <span class="w-5 h-0.5 bg-netflix-red inline-block"></span>
+          UDEFINE ORIGINALS
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+          เลือก E-Book ทั้งหมด <span class="text-gray-400 font-normal text-lg">(4 เล่ม)</span>
+        </h2>
+        <p class="text-sm text-gray-400 mt-3">คลิกที่ปกเพื่ออ่านตัวอย่างฟรี 4 หน้าแรกก่อนตัดสินใจซื้อ</p>
+      </div>
+
+      <!-- แท็กกรองหมวดหมู่ -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-netflix-red text-white transition">ทั้งหมด (4)</button>
+        <button data-filter="Programming" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition">Programming</button>
+        <button data-filter="Hardware & IoT" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition">Hardware &amp; IoT</button>
+        <button data-filter="AI & Future" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition">AI &amp; Future</button>
+        <button data-filter="3D Design" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition">3D Design</button>
+      </div>
+    </div>
+
+    <!-- กริดการ์ด E-Book: บนมือถือปัดซ้าย-ขวาแบบแถว Netflix / บน Desktop แสดง 4 คอลัมน์เต็มตา -->
+    <div id="ebookGrid" class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-6 pt-2 -mx-4 px-4 md:mx-0 md:px-0">
+      <!-- การ์ดทั้ง 4 เล่มจะถูกสร้างอัตโนมัติจากตัวแปร ebooks ใน JS -->
+    </div>
+
+    <!-- แถบจุดเด่น / ความมั่นใจก่อนซื้อ -->
+    <section class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="p-6 rounded-2xl bg-netflix-surface border border-white/5 flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-tech-cyan/15 text-tech-cyan flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-white text-base">ทดลองอ่านฟรี 4 หน้าแรก</h3>
+          <p class="text-sm text-gray-400 mt-1">ดูสไตล์การสอนและสารบัญจริงได้ทันทีบนเว็บ ทั้งมือถือและคอมพิวเตอร์</p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-netflix-surface border border-white/5 flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-netflix-red/15 text-netflix-red flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-white text-base">ไฟล์ PDF สีคมชัด + ไฟล์ประกอบ</h3>
+          <p class="text-sm text-gray-400 mt-1">ได้รับไฟล์ PDF คุณภาพสูงพร้อมซอร์สโค้ดและไฟล์ตัวอย่าง อ่านได้ตลอดชีพ</p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-netflix-surface border border-white/5 flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-tech-amber/15 text-tech-amber flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-semibold text-white text-base">ทีมพี่เลี้ยงค่าย UDEFINE ดูแล</h3>
+          <p class="text-sm text-gray-400 mt-1">ติดปัญหาโค้ดหรือการติดตั้งโปรแกรม สามารถทักสอบถามผ่าน LINE OA ได้เลย</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <img src="images/logo.jpg" alt="" class="brand-logo">
+        <span class="brand-name">UDEFINED <small>TECH ACADEMY</small></span>
+      </a>
+      <p>© <span id="year">2026</span> Udefined Tech Academy. All rights reserved.</p>
+      <a href="#top" class="to-top">กลับขึ้นด้านบน ↑</a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. MODAL: หน้าต่างอ่านตัวอย่างหนังสือ (Interactive Sample Reader 4 หน้า + หน้า 5 เบลอ)
+  ====================================================================== -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-2 sm:p-4">
+    <div class="modal-animate relative w-full max-w-4xl h-[92vh] bg-netflix-surface border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+      <!-- แถบหัว Reader -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-black/50 border-b border-white/10">
+        <div class="min-w-0 pr-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-netflix-red">SAMPLE PREVIEW</span>
+          <h3 id="readerTitle" class="font-display font-bold text-white text-sm sm:text-base truncate">ชื่อหนังสือ</h3>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- ปุ่มซูมเข้า-ออก -->
+          <div class="hidden sm:flex items-center bg-white/5 rounded-lg border border-white/10 p-0.5">
+            <button id="zoomOutBtn" type="button" title="ซูมออก" class="p-1.5 text-gray-300 hover:text-white hover:bg-white/10 rounded-md transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+            </button>
+            <span id="zoomLevelText" class="px-2 text-xs font-mono text-gray-300">100%</span>
+            <button id="zoomInBtn" type="button" title="ซูมเข้า" class="p-1.5 text-gray-300 hover:text-white hover:bg-white/10 rounded-md transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>
+
+          <button onclick="openPurchaseFromReader()" type="button" class="px-3.5 py-1.5 rounded-lg bg-netflix-red hover:bg-netflix-redHover text-white text-xs sm:text-sm font-semibold transition">
+            ซื้อฉบับเต็ม
+          </button>
+
+          <button onclick="closeModal('readerModal')" type="button" aria-label="ปิดหน้าต่าง" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- พื้นที่แสดงหน้ากระดาษตัวอย่าง -->
+      <div id="readerViewport" class="relative flex-1 overflow-auto flex items-center justify-center p-4 sm:p-6 bg-[#0b0c10] watermark-pattern select-none">
+        <!-- กล่องหน้าหนังสือ (รองรับซูม) -->
+        <div id="readerPageContainer" class="relative w-full max-w-xl transition-transform duration-200 origin-center">
+          <!-- เนื้อหาแต่ละหน้าจะถูกเรนเดอร์ที่นี่ -->
+        </div>
+
+        <!-- ลายน้ำจางๆ ป้องกันการแคปหน้าจอ -->
+        <div class="pointer-events-none fixed inset-0 flex items-center justify-center opacity-[0.06] overflow-hidden">
+          <div class="transform -rotate-12 font-display font-extrabold text-4xl sm:text-6xl text-white tracking-widest whitespace-nowrap">
+            SAMPLE • ตัวอย่าง UDEFINE
+          </div>
+        </div>
+      </div>
+
+      <!-- แถบควบคุมด้านล่าง (ย้อนกลับ / Progress / ถัดไป) -->
+      <div class="px-4 sm:px-6 py-3.5 bg-black/60 border-t border-white/10 flex flex-col gap-2.5">
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="readerProgressBar" class="h-full bg-netflix-red transition-all duration-300" style="width: 20%;"></div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed text-white text-sm font-medium flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            หน้าก่อนหน้า
+          </button>
+
+          <div class="text-center">
+            <span id="readerPageIndicator" class="text-sm font-semibold text-white">หน้า 1 / 4 (ตัวอย่าง)</span>
+            <p class="hidden sm:block text-[11px] text-gray-400">ใช้ปุ่มลูกศร ← → บนคีย์บอร์ด หรือปัดซ้าย-ขวาได้</p>
+          </div>
+
+          <button id="nextPageBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed text-white text-sm font-medium flex items-center gap-1.5 transition">
+            หน้าถัดไป
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. MODAL: รายละเอียดหนังสือ & สารบัญ (Book Detail & TOC Modal)
+  ====================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
+    <div class="modal-animate relative w-full max-w-3xl max-h-[90vh] bg-netflix-surface border border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+      <!-- ส่วนหัว -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black/40">
+        <h3 class="font-display font-bold text-lg text-white">รายละเอียดและสารบัญ</h3>
+        <button onclick="closeModal('detailModal')" type="button" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- เนื้อหาแบบ Scroll ได้ -->
+      <div id="detailModalBody" class="overflow-y-auto p-6 space-y-6">
+        <!-- เติมด้วย JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. MODAL: สั่งซื้อและชำระเงิน (Purchase Modal + QR PromptPay)
+  ====================================================================== -->
+  <div id="purchaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
+    <div class="modal-animate relative w-full max-w-lg max-h-[92vh] bg-netflix-surface border border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black/40">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 class="font-display font-bold text-lg text-white">สั่งซื้อ E-Book ฉบับเต็ม</h3>
+        </div>
+        <button onclick="closeModal('purchaseModal')" type="button" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="purchaseModalBody" class="overflow-y-auto p-6 space-y-5">
+        <!-- เติมด้วย JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (ใช้แทน alert() เพื่อความสวยงาม) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl">
+    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMessage">คัดลอกเรียบร้อยแล้ว</span>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/ebook.js"></script>
+</body>
+</html>
