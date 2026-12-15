@@ -1977,8 +1977,11 @@ a {
 }
 
 .footer-inner {
+  position: relative;
+  justify-content: center;
   min-height: 86px;
   gap: 20px;
+  text-align: center;
 }
 
 .footer-brand .brand-logo {
@@ -2003,6 +2006,16 @@ a {
 
 .to-top {
   font-weight: 600;
+}
+
+.footer-links {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .to-top:hover {
