@@ -26,31 +26,76 @@
 
     /* หัวหน้า */
     .cs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
-    .cs-heading { margin: 0 0 14px; font-size: 60px; line-height: 1.1; color: var(--ink); }
-    .cs-tagline { margin-left: 14px; font-size: 28px; font-weight: 700; color: var(--orange); white-space: nowrap; }
-    .cs-intro { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: var(--ink-secondary); }
+    .cs-section { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .cs-heading { margin: 0 0 14px; font-size: 60px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+    .cs-intro { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: rgba(208, 226, 240, 0.72); }
+
+    /* ข้อความ "เรียนสนุกยุค AI" อยู่เหนือปุ่ม 2 ปุ่ม สีจาง ๆ */
+    .cs-side { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    /* หัวข้อ "คอร์สเรียน" + ตราปั๊มต่อท้าย */
+    .cs-title-row { display: flex; align-items: center; gap: 26px; margin: 0 0 14px; }
+    .cs-title-row .cs-heading { margin: 0; }
+
+    /* ตราปั๊ม "เรียนสนุกยุค AI" (ปั๊มลงมาครั้งเดียวตอนเปิดหน้า) */
+    .cs-stamp {
+      display: inline-flex; flex-direction: column; align-items: center;
+      margin: 0; padding: 8px 16px 7px;
+      border: 2px dashed rgba(255, 122, 26, 0.75); border-radius: 12px;
+      outline: 1px solid rgba(255, 122, 26, 0.35); outline-offset: 4px;
+      background: rgba(255, 107, 0, 0.07);
+      color: #FF8F45; font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em;
+      white-space: nowrap; transform: rotate(-9deg); opacity: 0.9;
+      animation: csStamp .55s cubic-bezier(.34, 1.56, .64, 1) .25s both;
+    }
+    .cs-stamp span + span { font-size: 24px; font-weight: 700; }
+    @keyframes csStamp {
+      from { opacity: 0; transform: rotate(-9deg) scale(1.6); }
+      to   { opacity: .9; transform: rotate(-9deg) scale(1); }
+    }
+
+    /* ปุ่มกระโดดไปกลุ่มคอร์ส: ชี้แล้วเด้งขึ้น มีเงา (ไม่เปลี่ยนสี) */
     .cs-jump { display: flex; flex-wrap: wrap; gap: 10px; }
     .cs-jump a {
-      padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px;
-      background: var(--bg-card); color: var(--ink-secondary); font-size: 15px;
+      padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 999px;
+      background: var(--bg-card); color: rgba(208, 226, 240, 0.8); font-size: 15px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease;
     }
-    .cs-jump a:hover { color: var(--ink); }
+    .cs-jump a:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25), 0 14px 24px rgba(0, 0, 0, 0.35);
+    }
 
     /* กลุ่มคอร์ส */
     .cs-group { margin-bottom: 64px; scroll-margin-top: 100px; }
     .cs-group-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 40px; }
-    .cs-group-head h2 { margin: 0; font-size: 30px; color: var(--ink); }
+    .cs-group-head h2 { margin: 0; font-size: 30px; font-weight: 700; color: var(--ink); }
     .cs-group-head span { font-size: 15px; color: var(--muted); }
     .cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 48px 40px; }
 
     /* การ์ด */
-    .cs-card { display: flex; flex-direction: column; }
-    .cs-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; }
+    .cs-card { display: flex; flex-direction: column; perspective: 900px; }
+    .cs-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.4; }
     .cs-title a { color: var(--ink); }
-    .cs-title a:hover { color: var(--orange-hover); }
-    .cs-desc { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--ink-secondary); }
-    .cs-price { margin: auto 0 0; font-size: 26px; font-weight: 800; color: var(--ink); }
-    .cs-price small { margin-right: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .cs-desc { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: rgba(208, 226, 240, 0.68); }
+    .cs-price { margin: auto 0 0; font-size: 26px; font-weight: 700; color: var(--ink); }
+    .cs-price small { margin-right: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
+
+    /* ชี้การ์ดแล้วบัตรเด้งลอยขึ้นมาแบบ 3 มิติ เงาลึกขึ้น (ไม่เปลี่ยนสี)
+       --rx / --ry = มุมเอียงตามตำแหน่งเมาส์ (ตั้งค่าจากสคริปต์ด้านล่าง) */
+    .cs-card:hover .cs-ticket,
+    .cs-card:focus-within .cs-ticket {
+      transform: translateY(-16px) scale(1.06) rotateX(var(--rx, 6deg)) rotateY(var(--ry, 0deg)) rotate(0deg);
+      box-shadow:
+        0 30px 45px -10px rgba(0, 0, 0, 0.55),
+        0 12px 20px rgba(0, 0, 0, 0.30);
+    }
+    .cs-card:hover .cs-ticket.is-tracking { transition: transform .12s ease-out, box-shadow .4s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .cs-ticket, .cs-jump a { transition: none !important; }
+      .cs-stamp { animation: none; }
+      .cs-card:hover .cs-ticket { transform: rotate(0deg); }
+    }
     .cs-card a:focus-visible, .cs-jump a:focus-visible { outline: 2px solid #8FD0FF; outline-offset: 3px; }
 
     /* บัตรเรียน */
@@ -58,6 +103,8 @@
       position: relative; display: block; width: 86%; margin: 0 auto 28px; aspect-ratio: 1.6;
       container-type: inline-size; border-radius: 12px;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4); transform: rotate(var(--tilt, 0deg));
+      transform-style: preserve-3d; will-change: transform;
+      transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s ease;
     }
     .cs-ticket-art {
       position: absolute; left: 0; top: 0; bottom: 0; width: 64%; overflow: hidden;
@@ -97,7 +144,9 @@
 
     @media (max-width: 640px) {
       .cs-heading { font-size: 40px; }
-      .cs-tagline { display: block; margin: 6px 0 0; font-size: 20px; }
+      .cs-title-row { gap: 16px; }
+      .cs-stamp { font-size: 14px; padding: 5px 10px; }
+      .cs-stamp span + span { font-size: 17px; }
       .cs-group-head h2 { font-size: 24px; }
     }
   </style>
@@ -131,13 +180,18 @@
 
         <div class="cs-top">
           <div>
-            <h1 class="cs-heading">คอร์สเรียน <span class="cs-tagline">เรียนสนุกยุค AI</span></h1>
+            <div class="cs-title-row">
+              <h1 class="cs-heading">คอร์สเรียน</h1>
+              <p class="cs-stamp" aria-label="เรียนสนุกยุค AI"><span>เรียนสนุก</span><span>ยุค AI</span></p>
+            </div>
             <p class="cs-intro">เขียนโค้ด หุ่นยนต์ ติวสอบ และภาษา เลือกคอร์สที่ตรงเป้าหมายของคุณได้เลย</p>
           </div>
-          <nav class="cs-jump" aria-label="ไปที่กลุ่มคอร์ส">
-            <a href="#code">เขียนโค้ดและหุ่นยนต์</a>
-            <a href="#exam">ติวสอบและภาษา</a>
-          </nav>
+          <div class="cs-side">
+            <nav class="cs-jump" aria-label="ไปที่กลุ่มคอร์ส">
+              <a href="#code">เขียนโค้ดและหุ่นยนต์</a>
+              <a href="#exam">ติวสอบและภาษา</a>
+            </nav>
+          </div>
         </div>
 
         <!-- =========================================================
@@ -257,6 +311,31 @@
   </footer>
 
   <script src="js/main.js"></script>
+
+  <!-- บัตรเอียงตามเมาส์ตอนชี้ ให้ดูมีมิติ (ไม่ต้องแก้ส่วนนี้) -->
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!window.matchMedia("(hover: hover)").matches) return;
+      document.querySelectorAll(".cs-card").forEach(function (card) {
+        var ticket = card.querySelector(".cs-ticket");
+        if (!ticket) return;
+        card.addEventListener("mousemove", function (e) {
+          var r = ticket.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 ถึง 0.5
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          ticket.style.setProperty("--ry", (x * 16).toFixed(2) + "deg");
+          ticket.style.setProperty("--rx", (6 - y * 12).toFixed(2) + "deg");
+          ticket.classList.add("is-tracking");
+        });
+        card.addEventListener("mouseleave", function () {
+          ticket.classList.remove("is-tracking");
+          ticket.style.removeProperty("--rx");
+          ticket.style.removeProperty("--ry");
+        });
+      });
+    })();
+  </script>
 
   <!-- วาดลายบนบัตรและช่องชั่วโมง (ไม่ต้องแก้ส่วนนี้) -->
   <script>
