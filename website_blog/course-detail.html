@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="รายละเอียดคอร์สเรียน Udefined Tech Academy">
+  <title>รายละเอียดคอร์สเรียน | Udefined Tech Academy</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- =========================================================
+       สไตล์เพิ่มเติมของหน้านี้ (ขึ้นต้นด้วย cd- ทั้งหมด)
+       ส่วนสไลด์รูป หัวข้อ และกล่องสมัคร ใช้ของหน้าค่ายกิจกรรม (camp-...) ใน css/style.css
+       ========================================================= -->
+  <style>
+    .cd-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+    .cd-meta[hidden] { display: none; }
+    .cd-meta span {
+      display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px;
+      border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-card);
+    }
+    .cd-meta small { color: var(--muted); font-size: 12px; }
+    .cd-meta b { color: var(--ink); font-size: 16px; }
+
+    /* สไลด์: โชว์รูปเต็มทั้งใบ ไม่ตัดหัวตัดหน้า (พื้นหลังเป็นรูปเดียวกันแบบเบลอ) */
+    #courseGallery .camp-gallery-slide { overflow: hidden; background: #001829; }
+    #courseGallery .cd-slide-bg {
+      position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px);
+      object-fit: cover; filter: blur(22px) brightness(0.5); transform: scale(1.05);
+    }
+    #courseGallery .camp-gallery-image { position: relative; z-index: 1; object-fit: contain; }
+
+    .cd-photos { margin: 8px auto 42px; }
+    .cd-photos h2 { margin: 0 0 4px; color: var(--ink); font-size: 21px; font-weight: 800; }
+    .cd-photos > p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .cd-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .cd-thumb {
+      position: relative; display: block; overflow: hidden; padding: 0; aspect-ratio: 4 / 3;
+      border: 2px solid transparent; border-radius: var(--radius-sm); background: var(--bg-elevated);
+      cursor: pointer; transition: border-color var(--transition), transform var(--transition);
+    }
+    .cd-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .cd-thumb span {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px;
+      background: linear-gradient(transparent, rgba(0, 16, 30, 0.85));
+      color: #F2F7FB; font-size: 12.5px; line-height: 1.4; text-align: left;
+    }
+    .cd-thumb:hover { transform: translateY(-2px); }
+    .cd-thumb.is-active { border-color: var(--orange); }
+    .cd-thumb:focus-visible { outline: 2px solid #8FD0FF; outline-offset: 3px; }
+
+    .cd-panel-price { margin-top: 6px !important; color: var(--orange) !important; font-size: 18px !important; font-weight: 800; }
+
+    @media (max-width: 640px) {
+      .cd-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cd-thumb span { font-size: 11px; padding: 18px 8px 6px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Udefined Tech Academy หน้าแรก">
+        <img src="images/logo.jpg" alt="" class="brand-logo">
+        <span class="brand-name">UDEFINED <small>TECH ACADEMY</small></span>
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+          <a href="index.html">หน้าแรก</a>
+          <a class="active" href="courses.html" aria-current="page">คอร์สเรียน</a>
+          <a href="index.html#activity-camps">ค่ายกิจกรรม</a>
+          <a href="ebook.html">หนังสือดิจิทัล</a>
+          <a href="quotation.html">ขอใบเสนอราคา</a>
+          <a class="nav-cta" href="register.html">สมัครเข้าร่วม</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="camp-detail-page">
+    <div class="container camp-detail-container">
+      <a class="camp-back-link" href="courses.html">&#8592; กลับไปหน้าคอร์สเรียน</a>
+
+      <article class="camp-article">
+        <header class="camp-article-header">
+          <p class="camp-detail-category" id="courseCategory">คอร์สเรียน</p>
+          <h1 id="courseTitle">รายละเอียดคอร์สเรียน</h1>
+          <p class="camp-article-meta">BY UDEFINED TECH ACADEMY <span aria-hidden="true">/</span> COURSE</p>
+          <div class="cd-meta" id="courseMeta" hidden></div>
+        </header>
+
+        <section class="camp-gallery" id="courseGallery" aria-label="ภาพตัวอย่างคอร์สเรียน">
+          <div class="camp-gallery-track" id="courseGalleryTrack" aria-live="polite"></div>
+          <button class="camp-gallery-arrow camp-gallery-prev" id="galleryPrev" type="button" aria-label="ภาพก่อนหน้า">&#8249;</button>
+          <button class="camp-gallery-arrow camp-gallery-next" id="galleryNext" type="button" aria-label="ภาพถัดไป">&#8250;</button>
+        </section>
+        <div class="camp-gallery-dots" id="courseGalleryDots" aria-label="เลือกภาพ"></div>
+
+        <div class="camp-article-body" id="courseArticleBody">
+          <p>รายละเอียดคอร์สเรียน</p>
+        </div>
+
+        <section class="camp-article-body cd-photos" aria-labelledby="photosTitle">
+          <h2 id="photosTitle">ภาพกิจกรรมในคอร์ส</h2>
+          <p>บรรยากาศการเรียนและกิจกรรมจริงของน้อง ๆ กดที่รูปเพื่อดูภาพใหญ่</p>
+          <div class="cd-thumbs" id="courseThumbs"></div>
+        </section>
+
+        <section class="camp-interest-panel">
+          <div>
+            <p class="eyebrow">INTERESTED IN THIS COURSE?</p>
+            <h2>สนใจเรียนคอร์สนี้หรือไม่</h2>
+            <p>กรอกแบบฟอร์มสมัคร ทีมงานจะติดต่อกลับเพื่อแจ้งรอบเรียนและรายละเอียด</p>
+            <p class="cd-panel-price" id="coursePanelPrice"></p>
+          </div>
+          <a class="button button-primary camp-interest-button" href="register.html">สมัครเรียนคอร์สนี้ <span aria-hidden="true">&#8599;</span></a>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Udefined Tech Academy. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about-us.html" class="to-top">เกี่ยวกับเรา</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       เนื้อหาคอร์สทั้งหมด 7 คอร์ส (แก้ข้อความ / รูป / ราคา ตรงนี้ได้เลย)
+
+       - id="course-xxx"  → ลิงก์คือ course-detail.html?course=xxx
+       - data-title / data-category / data-price / data-hours = หัวเรื่อง ป้าย ราคา ชั่วโมง
+         (ถ้าไม่มีชั่วโมงให้ลบ data-hours ทิ้ง)
+       - .slides-source   = รูปที่ขึ้นทั้งในสไลด์และในตารางรูปย่อ (alt = คำบรรยายใต้รูป)
+       - .content-source  = เนื้อหาบทความ
+       รูปทั้งหมดอยู่ใน images/courses/<ชื่อคอร์ส>/
+       ========================================================= -->
+
+  <!-- 1. Basic Coding Newbie (?course=coding) -->
+  <template id="course-coding" data-title="Basic Coding Newbie" data-category="เขียนโค้ดและหุ่นยนต์" data-price="฿9,900" data-hours="18 ชั่วโมง">
+    <div class="slides-source">
+      <img src="images/courses/coding/coding-1.jpg" alt="ชุดหุ่นยนต์ micro:bit ที่ใช้ในคลาส">
+      <img src="images/courses/coding/coding-2.jpg" alt="น้อง ๆ ทดสอบหุ่นยนต์เดินตามเส้น">
+      <img src="images/courses/coding/coding-3.jpg" alt="ฝึกเขียนโค้ดสั่งงานหุ่นยนต์">
+      <img src="images/courses/coding/coding-4.jpg" alt="ค่าย Robotic Camp">
+      <img src="images/courses/coding/coding-5.jpg" alt="บรรยากาศห้องเรียนเขียนโปรแกรม">
+      <img src="images/courses/coding/coding-6.jpg" alt="ครูดูแลน้อง ๆ ระหว่างลงมือทำ">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">คอร์สเริ่มต้นเขียนโค้ดสำหรับน้อง ๆ ประถมและ ม.ต้น เรียนผ่าน Scratch, micro:bit และ Arduino Simulator ให้เข้าใจแนวคิดการเขียนโปรแกรมแบบสนุกและลงมือทำจริง</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>พื้นฐานการคิดเชิงคำนวณและการเขียนลำดับขั้นตอน</li>
+          <li>เขียนโปรแกรมด้วยบล็อกคำสั่งบน Scratch</li>
+          <li>สั่งงานบอร์ด micro:bit และหุ่นยนต์</li>
+          <li>ทดลองวงจรและเขียนโค้ดบน Arduino Simulator</li>
+          <li>ทำโปรเจกต์เล็ก ๆ ของตัวเองปิดท้ายคอร์ส</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ประถมและ ม.ต้นที่ไม่เคยเขียนโค้ดมาก่อน หรืออยากต่อยอดไปสายหุ่นยนต์และการแข่งขัน</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 2. ติวสอบ Gifted Digital (?course=gifted) -->
+  <template id="course-gifted" data-title="ติวสอบ Gifted Digital" data-category="เขียนโค้ดและหุ่นยนต์" data-price="฿9,900" data-hours="18 ชั่วโมง">
+    <div class="slides-source">
+      <img src="images/courses/gifted/gifted-1.jpg" alt="ทีม Udefined ในงาน WRO 2025">
+      <img src="images/courses/gifted/gifted-2.jpg" alt="เตรียมหุ่นยนต์ก่อนลงสนามแข่ง">
+      <img src="images/courses/gifted/gifted-3.jpg" alt="ทดสอบหุ่นยนต์บนสนามจริง">
+      <img src="images/courses/gifted/gifted-4.jpg" alt="สนามแข่ง World Robot Olympiad">
+      <img src="images/courses/gifted/gifted-5.jpg" alt="ซ้อมโค้ดหุ่นยนต์กับทีม">
+      <img src="images/courses/gifted/gifted-6.jpg" alt="รับรางวัลการแข่งขันหุ่นยนต์ ลำปาง">
+      <img src="images/courses/gifted/gifted-7.jpg" alt="ยินดีกับน้องที่สอบติด Gifted Digital">
+      <img src="images/courses/gifted/gifted-8.jpg" alt="ยินดีกับน้องที่สอบติด Gifted Digital">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">ปรับพื้นฐาน Robot และ Python ให้แน่น พร้อมส่งแข่งขันหุ่นยนต์ และติวเตรียมสอบห้องเรียนพิเศษ Gifted Digital และ สอวน.</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>เขียนโปรแกรม Python ตั้งแต่พื้นฐาน</li>
+          <li>ออกแบบและเขียนโค้ดควบคุมหุ่นยนต์</li>
+          <li>ฝึกโจทย์แนวสอบ Gifted Digital และ สอวน.</li>
+          <li>ซ้อมสนามและเตรียมทีมส่งแข่งขันหุ่นยนต์ เช่น WRO</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ที่เตรียมสอบเข้าห้องเรียนพิเศษด้านดิจิทัล หรืออยากลงแข่งขันหุ่นยนต์</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 3. ติวทำ Port และติวสาย IT COM (?course=port) -->
+  <template id="course-port" data-title="ติวทำ Port และติวสาย IT COM" data-category="เขียนโค้ดและหุ่นยนต์" data-price="฿12,000" data-hours="24 ชั่วโมง">
+    <div class="slides-source">
+      <img src="images/courses/port/port-1.jpg" alt="โชว์ผลงานที่ CAMT มช.">
+      <img src="images/courses/port/port-2.jpg" alt="อธิบายผลงานให้กรรมการที่ CAMT">
+      <img src="images/courses/port/port-3.jpg" alt="ต่อวงจรหุ่นยนต์บนสนามเดินตามเส้น">
+      <img src="images/courses/port/port-4.jpg" alt="ประกอบหุ่นยนต์และเตรียมสนามทดสอบ">
+      <img src="images/courses/port/port-5.jpg" alt="ประกอบหุ่นยนต์กับครูแบบตัวต่อตัว">
+      <img src="images/courses/port/port-6.jpg" alt="เขียนโปรแกรมโดยมีครูดูแลใกล้ชิด">
+      <img src="images/courses/port/port-7.jpg" alt="ครูอธิบายวงจรอิเล็กทรอนิกส์บนกระดาน">
+      <img src="images/courses/port/port-8.jpg" alt="เขียนโค้ดสั่งงานบอร์ด Arduino">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">เรียน Robot และ Python พร้อมทำผลงานจริงใส่พอร์ตฟอลิโอ สำหรับยื่นเข้าคณะสาย IT และคอมพิวเตอร์</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>เขียนโปรแกรม Python และควบคุมหุ่นยนต์ / บอร์ดไมโครคอนโทรลเลอร์</li>
+          <li>ทำโปรเจกต์ของตัวเองเพื่อใส่พอร์ต</li>
+          <li>จัดหน้าพอร์ตฟอลิโอให้น่าสนใจ</li>
+          <li>ฝึกนำเสนอผลงานและเตรียมสัมภาษณ์</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ม.ปลายที่อยากยื่นพอร์ตเข้าคณะสาย IT, คอมพิวเตอร์ หรือวิศวกรรม</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 4. ติวสอบเข้า ม.4 และมหาวิทยาลัย (?course=exam) -->
+  <template id="course-exam" data-title="ติวสอบเข้า ม.4 และมหาวิทยาลัย" data-category="ติวสอบและภาษา" data-price="฿6,000">
+    <div class="slides-source">
+      <img src="images/courses/exam/exam-1.jpg" alt="ติวคณิตศาสตร์กลุ่มเล็ก">
+      <img src="images/courses/exam/exam-2.jpg" alt="ห้องเรียนติวสอบ">
+      <img src="images/courses/exam/exam-3.jpg" alt="ฝึกทำโจทย์ร่วมกับครู">
+      <img src="images/courses/exam/exam-4.jpg" alt="ติวแบบใกล้ชิด">
+      <img src="images/courses/exam/exam-5.jpg" alt="ครูอธิบายโจทย์บนกระดาน">
+      <img src="images/courses/exam/exam-6.jpg" alt="สอนเนื้อหาแบบตัวต่อตัว">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">ติวเข้ม GAT/PAT, A-Level และปรับพื้นฐานทุกระดับชั้น เรียนกลุ่มเล็ก ครูดูแลใกล้ชิด</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>ทบทวนเนื้อหาสำคัญตามระดับชั้น</li>
+          <li>ฝึกโจทย์แนวข้อสอบเข้า ม.4 และ A-Level</li>
+          <li>เทคนิคทำข้อสอบให้ทันเวลา</li>
+          <li>ทดลองสอบและวิเคราะห์จุดที่ต้องเสริม</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ที่เตรียมสอบเข้า ม.4 หรือเข้ามหาวิทยาลัย และน้องที่อยากปรับพื้นฐานให้แน่นขึ้น</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 5. ภาษาอังกฤษ ม.ปลาย (?course=ielts) -->
+  <template id="course-ielts" data-title="ภาษาอังกฤษ ม.ปลาย" data-category="ติวสอบและภาษา" data-price="฿6,000">
+    <div class="slides-source">
+      <img src="images/courses/ielts/ielts-1.jpg" alt="งาน IDP Study World เชียงใหม่">
+      <img src="images/courses/ielts/ielts-2.jpg" alt="ปรึกษาเรื่องเรียนต่อต่างประเทศ">
+      <img src="images/courses/ielts/ielts-3.jpg" alt="พูดคุยกับตัวแทนมหาวิทยาลัย">
+      <img src="images/courses/ielts/ielts-4.jpg" alt="น้อง ๆ ร่วมงานนิทรรศการเรียนต่อ">
+      <img src="images/courses/ielts/ielts-5.jpg" alt="ฟังสัมมนาเรื่องการสอบภาษา">
+      <img src="images/courses/ielts/ielts-6.jpg" alt="ถ่ายรูปร่วมกันในงาน">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">ติวสอบ IELTS, TOEFL และ TOEIC สำหรับน้อง ๆ ม.ปลายที่ต้องใช้คะแนนยื่นเรียนต่อทั้งในและต่างประเทศ</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>รูปแบบข้อสอบ IELTS, TOEFL และ TOEIC</li>
+          <li>เทคนิคทำข้อสอบแต่ละพาร์ต</li>
+          <li>ฝึก Writing และ Speaking พร้อมคำแนะนำ</li>
+          <li>ทดลองสอบเสมือนจริง</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ม.ปลายที่ต้องการคะแนนภาษาอังกฤษเพื่อยื่นเข้ามหาวิทยาลัยหรือเรียนต่อต่างประเทศ</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 6. ภาษาอังกฤษ 4 Skills (?course=english-4-skills) -->
+  <template id="course-english-4-skills" data-title="ภาษาอังกฤษ 4 Skills" data-category="ติวสอบและภาษา" data-price="฿6,000">
+    <div class="slides-source">
+      <img src="images/courses/english-4-skills/english-4-skills-1.jpg" alt="เรียนสนทนากับครูต่างชาติ">
+      <img src="images/courses/english-4-skills/english-4-skills-2.jpg" alt="ฝึกพูดโต้ตอบในห้อง">
+      <img src="images/courses/english-4-skills/english-4-skills-3.jpg" alt="กิจกรรม Speaking">
+      <img src="images/courses/english-4-skills/english-4-skills-4.jpg" alt="ครูอธิบายคำศัพท์">
+      <img src="images/courses/english-4-skills/english-4-skills-5.jpg" alt="เรียนผ่านสื่อบนจอ">
+      <img src="images/courses/english-4-skills/english-4-skills-6.jpg" alt="บรรยากาศห้องเรียนภาษาอังกฤษ">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">พัฒนาภาษาอังกฤษครบทั้ง 4 ทักษะ Listening, Writing, Reading และ Speaking ให้ใช้ได้จริงในชีวิตประจำวันและในห้องเรียน</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>Listening ฟังจับใจความจากสถานการณ์จริง</li>
+          <li>Speaking ฝึกพูดโต้ตอบ กล้าพูดมากขึ้น</li>
+          <li>Reading อ่านเข้าใจและเพิ่มคลังคำศัพท์</li>
+          <li>Writing เขียนประโยคและย่อหน้าให้ถูกต้อง</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ทุกระดับที่อยากใช้ภาษาอังกฤษได้คล่องขึ้น ไม่ใช่แค่ทำข้อสอบ</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 7. ภาษาที่ 3 (?course=third-language) -->
+  <template id="course-third-language" data-title="ภาษาที่ 3" data-category="ติวสอบและภาษา" data-price="฿6,000">
+    <div class="slides-source">
+      <img src="images/courses/third-language/third-language-1.jpg" alt="ฝึกอ่านออกเสียงภาษาจีน">
+      <img src="images/courses/third-language/third-language-2.jpg" alt="นำเสนอหน้าชั้นเรียน">
+      <img src="images/courses/third-language/third-language-3.jpg" alt="ห้องเรียนภาษาจีนกลุ่มเล็ก">
+      <img src="images/courses/third-language/third-language-4.jpg" alt="ฝึกเขียนตัวอักษรจีน">
+      <img src="images/courses/third-language/third-language-5.jpg" alt="ครูสอนแบบใกล้ชิด">
+      <img src="images/courses/third-language/third-language-6.jpg" alt="ฝึกบทสนทนา">
+    </div>
+    <div class="content-source">
+      <p class="camp-detail-intro">เรียนภาษาจีนและภาษาอังกฤษเป็นภาษาที่ 3 เริ่มจากพื้นฐาน ฟัง พูด อ่าน เขียน เพื่อใช้สื่อสารและต่อยอดการเรียน</p>
+      <section class="camp-content-section">
+        <h2>เรียนอะไรบ้าง</h2>
+        <ol>
+          <li>การออกเสียงและพินอินเบื้องต้น</li>
+          <li>คำศัพท์และประโยคที่ใช้บ่อยในชีวิตประจำวัน</li>
+          <li>ฝึกเขียนตัวอักษรจีน</li>
+          <li>ฝึกบทสนทนาและนำเสนอหน้าชั้นเรียน</li>
+        </ol>
+      </section>
+      <section class="camp-content-section">
+        <h2>เหมาะกับใคร</h2>
+        <p>น้อง ๆ ที่อยากเริ่มภาษาใหม่ หรือเตรียมเรียนสายศิลป์-ภาษา</p>
+      </section>
+    </div>
+  </template>
+
+  <script src="js/main.js"></script>
+  <script src="js/course-detail.js"></script>
+</body>
+</html>

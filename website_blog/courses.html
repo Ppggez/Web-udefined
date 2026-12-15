@@ -15,11 +15,19 @@
        สีดึงมาจากตัวแปรใน css/style.css อยู่แล้ว ถ้าเปลี่ยนสีเว็บ หน้านี้เปลี่ยนตาม
        ========================================================= -->
   <style>
-    .cs-section { padding: 64px 0 96px; }
+    /* พื้นฟ้าเข้ม (ขอบบนล่างคือเส้นแบ่งของหัวเว็บและ footer) */
+    .cs-section {
+      padding: 64px 0 96px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(255, 107, 0, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 18% 85%, rgba(0, 154, 255, 0.18) 0%, transparent 45%),
+        linear-gradient(125deg, #001829 0%, #002D4D 55%, #003F6C 100%);
+    }
 
     /* หัวหน้า */
     .cs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
     .cs-heading { margin: 0 0 14px; font-size: 60px; line-height: 1.1; color: var(--ink); }
+    .cs-tagline { margin-left: 14px; font-size: 28px; font-weight: 700; color: var(--orange); white-space: nowrap; }
     .cs-intro { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: var(--ink-secondary); }
     .cs-jump { display: flex; flex-wrap: wrap; gap: 10px; }
     .cs-jump a {
@@ -43,23 +51,22 @@
     .cs-desc { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--ink-secondary); }
     .cs-price { margin: auto 0 0; font-size: 26px; font-weight: 800; color: var(--ink); }
     .cs-price small { margin-right: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
-    .cs-card a:focus-visible, .cs-jump a:focus-visible, .cs-pay a:focus-visible { outline: 2px solid #8FD0FF; outline-offset: 3px; }
+    .cs-card a:focus-visible, .cs-jump a:focus-visible { outline: 2px solid #8FD0FF; outline-offset: 3px; }
 
     /* บัตรเรียน */
     .cs-ticket {
       position: relative; display: block; width: 86%; margin: 0 auto 28px; aspect-ratio: 1.6;
-      container-type: inline-size; border-radius: 12px; background: #F2F7FB;
+      container-type: inline-size; border-radius: 12px;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4); transform: rotate(var(--tilt, 0deg));
     }
-    .cs-ticket::before, .cs-ticket::after {
-      content: ""; position: absolute; left: calc(64% - 2.6cqw); width: 5.2cqw; height: 5.2cqw;
-      border-radius: 50%; background: var(--bg-page); z-index: 2;
-    }
-    .cs-ticket::before { top: -2.6cqw; }
-    .cs-ticket::after { bottom: -2.6cqw; }
     .cs-ticket-art {
       position: absolute; left: 0; top: 0; bottom: 0; width: 64%; overflow: hidden;
       border-radius: 12px 0 0 12px; background: #D6E8F7;
+      /* รอยบากครึ่งวงกลมบนล่าง (เจาะทะลุให้เห็นพื้นหลังจริง) */
+      -webkit-mask: radial-gradient(circle 2.6cqw at 100% 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+                    radial-gradient(circle 2.6cqw at 100% 100%, transparent 98%, #000 100%) bottom / 100% 51% no-repeat;
+              mask: radial-gradient(circle 2.6cqw at 100% 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+                    radial-gradient(circle 2.6cqw at 100% 100%, transparent 98%, #000 100%) bottom / 100% 51% no-repeat;
     }
     .cs-ticket-art svg { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; }
     .cs-ticket[data-art="code"] .cs-ticket-art,
@@ -71,6 +78,11 @@
     .cs-ticket-stub {
       position: absolute; right: 0; top: 0; bottom: 0; width: 36%; box-sizing: border-box;
       padding: 9% 6% 0 7%; border-left: 0.5cqw dashed #9AAABD; color: #08101E;
+      border-radius: 0 12px 12px 0; background: #F2F7FB;
+      -webkit-mask: radial-gradient(circle 2.6cqw at 0 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+                    radial-gradient(circle 2.6cqw at 0 100%, transparent 98%, #000 100%) bottom / 100% 51% no-repeat;
+              mask: radial-gradient(circle 2.6cqw at 0 0, transparent 98%, #000 100%) top / 100% 51% no-repeat,
+                    radial-gradient(circle 2.6cqw at 0 100%, transparent 98%, #000 100%) bottom / 100% 51% no-repeat;
     }
     .cs-hours { display: flex; align-items: baseline; gap: 1.2cqw; margin-bottom: 2.4cqw; }
     .cs-hours b { font-size: 9cqw; line-height: 1; }
@@ -83,20 +95,9 @@
       writing-mode: vertical-rl; font-size: 4.6cqw; font-weight: 800; letter-spacing: 0.2em; color: #9AAABD;
     }
 
-    /* กล่องวิธีจ่ายเงิน */
-    .cs-pay {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-      padding: 28px 32px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-card);
-    }
-    .cs-pay h2 { margin: 0 0 6px; font-size: 22px; color: var(--ink); }
-    .cs-pay p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-secondary); }
-    .cs-pay a {
-      display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px;
-      background: #FFFFFF; color: #08101E; font-weight: 700;
-    }
-
     @media (max-width: 640px) {
       .cs-heading { font-size: 40px; }
+      .cs-tagline { display: block; margin: 6px 0 0; font-size: 20px; }
       .cs-group-head h2 { font-size: 24px; }
     }
   </style>
@@ -130,7 +131,7 @@
 
         <div class="cs-top">
           <div>
-            <h1 class="cs-heading">คอร์สเรียน</h1>
+            <h1 class="cs-heading">คอร์สเรียน <span class="cs-tagline">เรียนสนุกยุค AI</span></h1>
             <p class="cs-intro">เขียนโค้ด หุ่นยนต์ ติวสอบ และภาษา เลือกคอร์สที่ตรงเป้าหมายของคุณได้เลย</p>
           </div>
           <nav class="cs-jump" aria-label="ไปที่กลุ่มคอร์ส">
@@ -147,7 +148,8 @@
              - data-hours = จำนวนชั่วโมง (เลข) จะขึ้นเป็นช่องบนบัตร ถ้าไม่มีให้ใส่ 0
              - --tilt     = มุมเอียงของบัตร (องศา) ให้แต่ละใบต่างกันนิดหน่อยจะดูเป็นธรรมชาติ
              - cs-title / cs-desc / cs-price = ชื่อ รายละเอียด และราคา
-             - href="register.html" = ลิงก์ตอนกดการ์ด
+             - href="course-detail.html?course=..." = ลิงก์ตอนกดการ์ด ไปหน้ารายละเอียดคอร์ส
+               (เนื้อหาและรูปของแต่ละคอร์สแก้ใน course-detail.html)
              ========================================================= -->
 
         <section class="cs-group" id="code" aria-labelledby="code-title">
@@ -157,33 +159,33 @@
           <div class="cs-grid">
             <!-- ===== คอร์ส 1: Basic Coding Newbie ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="code" data-hours="18" style="--tilt: -2deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=coding" data-art="code" data-hours="18" style="--tilt: -2deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">Basic Coding Newbie</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=coding">Basic Coding Newbie</a></h3>
               <p class="cs-desc">Scratch, micro:bit และ Arduino Simulator สำหรับประถมและ ม.ต้น</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿9,900</p>
             </article>
 
             <!-- ===== คอร์ส 2: Gifted Digital ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="gifted" data-hours="18" style="--tilt: 1.5deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=gifted" data-art="gifted" data-hours="18" style="--tilt: 1.5deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">ติวสอบ Gifted Digital</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=gifted">ติวสอบ Gifted Digital</a></h3>
               <p class="cs-desc">Robot/Python ปรับพื้นฐานพร้อมส่งแข่ง และติว สอวน.</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿9,900</p>
             </article>
 
             <!-- ===== คอร์ส 3: Port / IT  COM ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="port" data-hours="24" style="--tilt: -1deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=port" data-art="port" data-hours="24" style="--tilt: -1deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">ติวทำ Port และติวสาย IT COM</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=port">ติวทำ Port และติวสาย IT COM</a></h3>
               <p class="cs-desc">Robot/Python พร้อมทำพอร์ตยื่นคณะสาย IT  COM</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿12,000</p>
             </article>
@@ -197,57 +199,49 @@
           <div class="cs-grid">
             <!-- ===== คอร์ส 4: ติวสอบเข้า ม.4 และมหาวิทยาลัย ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="exam" data-hours="0" style="--tilt: 1deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=exam" data-art="exam" data-hours="0" style="--tilt: 1deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">ติวสอบเข้า ม.4 และมหาวิทยาลัย</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=exam">ติวสอบเข้า ม.4 และมหาวิทยาลัย</a></h3>
               <p class="cs-desc">GAT/PAT, A-Level และปรับพื้นฐานทุกระดับชั้น</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
             </article>
 
             <!-- ===== คอร์ส 5: ภาษาอังกฤษ ม.ปลาย ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="score" data-hours="0" style="--tilt: -2deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=ielts" data-art="score" data-hours="0" style="--tilt: -2deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">ภาษาอังกฤษ ม.ปลาย</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=ielts">ภาษาอังกฤษ ม.ปลาย</a></h3>
               <p class="cs-desc">ติวสอบ IELTS, TOEFL และ TOEIC</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
             </article>
 
             <!-- ===== คอร์ส 6: ภาษาอังกฤษ 4 Skills ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="skills" data-hours="0" style="--tilt: 2deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=english-4-skills" data-art="skills" data-hours="0" style="--tilt: 2deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">ภาษาอังกฤษ 4 Skills</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=english-4-skills">ภาษาอังกฤษ 4 Skills</a></h3>
               <p class="cs-desc">Listening, Writing, Reading และ Speaking</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
             </article>
 
             <!-- ===== คอร์ส 7: ภาษาที่ 3 ===== -->
             <article class="cs-card">
-              <a class="cs-ticket" href="register.html" data-art="lang" data-hours="0" style="--tilt: -1.5deg;" tabindex="-1" aria-hidden="true">
+              <a class="cs-ticket" href="course-detail.html?course=third-language" data-art="lang" data-hours="0" style="--tilt: -1.5deg;" tabindex="-1" aria-hidden="true">
                 <span class="cs-ticket-art"></span>
                 <span class="cs-ticket-stub"></span>
               </a>
-              <h3 class="cs-title"><a href="register.html">ภาษาที่ 3</a></h3>
+              <h3 class="cs-title"><a href="course-detail.html?course=third-language">ภาษาที่ 3</a></h3>
               <p class="cs-desc">ภาษาจีน และภาษาอังกฤษ</p>
               <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
             </article>
           </div>
         </section>
-
-        <div class="cs-pay">
-          <div>
-            <h2>ค่าเรียนจ่ายยังไง</h2>
-            <p>ชำระค่าเรียนก่อนเริ่มเรียน แล้วหักตามจำนวนชั่วโมงที่เรียนจริง</p>
-          </div>
-          <a href="https://line.me/R/ti/p/@udefined" target="_blank" rel="noopener noreferrer">ถามทีมงานทาง LINE</a>
-        </div>
 
       </div>
     </section>

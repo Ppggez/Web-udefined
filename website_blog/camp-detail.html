@@ -9,6 +9,11 @@
   <link rel="icon" href="images/logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <!-- ลูกศรสไลด์: ใช้ไอคอน SVG ให้อยู่กลางวงกลมพอดี -->
+  <style>
+    .camp-gallery-arrow { padding: 0; line-height: 0; }
+    .camp-gallery-arrow svg { display: block; }
+  </style>
 </head>
 <body id="top">
   <header class="site-header">
@@ -46,8 +51,8 @@
 
         <section class="camp-gallery" aria-label="ภาพกิจกรรมค่าย">
           <div class="camp-gallery-track" id="campGalleryTrack" aria-live="polite"></div>
-          <button class="camp-gallery-arrow camp-gallery-prev" id="galleryPrev" type="button" aria-label="ภาพก่อนหน้า">&#8249;</button>
-          <button class="camp-gallery-arrow camp-gallery-next" id="galleryNext" type="button" aria-label="ภาพถัดไป">&#8250;</button>
+          <button class="camp-gallery-arrow camp-gallery-prev" id="galleryPrev" type="button" aria-label="ภาพก่อนหน้า"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="camp-gallery-arrow camp-gallery-next" id="galleryNext" type="button" aria-label="ภาพถัดไป"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </section>
         <div class="camp-gallery-dots" id="campGalleryDots" aria-label="เลือกภาพกิจกรรม"></div>
 
