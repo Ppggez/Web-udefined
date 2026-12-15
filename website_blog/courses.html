@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="คอร์สเรียนของ Udefined Tech Academy ทั้งเขียนโค้ด หุ่นยนต์ ติวสอบ และภาษา">
+  <title>คอร์สเรียน | Udefined Tech Academy</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- =========================================================
+       สไตล์เฉพาะหน้าคอร์สเรียน (ขึ้นต้นด้วย cs- ทั้งหมด จะไม่ชนกับหน้าอื่น)
+       สีดึงมาจากตัวแปรใน css/style.css อยู่แล้ว ถ้าเปลี่ยนสีเว็บ หน้านี้เปลี่ยนตาม
+       ========================================================= -->
+  <style>
+    .cs-section { padding: 64px 0 96px; }
+
+    /* หัวหน้า */
+    .cs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+    .cs-heading { margin: 0 0 14px; font-size: 60px; line-height: 1.1; color: var(--ink); }
+    .cs-intro { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: var(--ink-secondary); }
+    .cs-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cs-jump a {
+      padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+      background: var(--bg-card); color: var(--ink-secondary); font-size: 15px;
+    }
+    .cs-jump a:hover { color: var(--ink); }
+
+    /* กลุ่มคอร์ส */
+    .cs-group { margin-bottom: 64px; scroll-margin-top: 100px; }
+    .cs-group-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 40px; }
+    .cs-group-head h2 { margin: 0; font-size: 30px; color: var(--ink); }
+    .cs-group-head span { font-size: 15px; color: var(--muted); }
+    .cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 48px 40px; }
+
+    /* การ์ด */
+    .cs-card { display: flex; flex-direction: column; }
+    .cs-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; }
+    .cs-title a { color: var(--ink); }
+    .cs-title a:hover { color: var(--orange-hover); }
+    .cs-desc { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--ink-secondary); }
+    .cs-price { margin: auto 0 0; font-size: 26px; font-weight: 800; color: var(--ink); }
+    .cs-price small { margin-right: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .cs-card a:focus-visible, .cs-jump a:focus-visible, .cs-pay a:focus-visible { outline: 2px solid #8FD0FF; outline-offset: 3px; }
+
+    /* บัตรเรียน */
+    .cs-ticket {
+      position: relative; display: block; width: 86%; margin: 0 auto 28px; aspect-ratio: 1.6;
+      container-type: inline-size; border-radius: 12px; background: #F2F7FB;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4); transform: rotate(var(--tilt, 0deg));
+    }
+    .cs-ticket::before, .cs-ticket::after {
+      content: ""; position: absolute; left: calc(64% - 2.6cqw); width: 5.2cqw; height: 5.2cqw;
+      border-radius: 50%; background: var(--bg-page); z-index: 2;
+    }
+    .cs-ticket::before { top: -2.6cqw; }
+    .cs-ticket::after { bottom: -2.6cqw; }
+    .cs-ticket-art {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 64%; overflow: hidden;
+      border-radius: 12px 0 0 12px; background: #D6E8F7;
+    }
+    .cs-ticket-art svg { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; }
+    .cs-ticket[data-art="code"] .cs-ticket-art,
+    .cs-ticket[data-art="gifted"] .cs-ticket-art,
+    .cs-ticket[data-art="port"] .cs-ticket-art {
+      background: repeating-linear-gradient(45deg, #FF9A4D 0 5px, #F87015 5px 18px);
+    }
+    .cs-ticket[data-art="exam"] .cs-ticket-art { background: #0078C7; }
+    .cs-ticket-stub {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 36%; box-sizing: border-box;
+      padding: 9% 6% 0 7%; border-left: 0.5cqw dashed #9AAABD; color: #08101E;
+    }
+    .cs-hours { display: flex; align-items: baseline; gap: 1.2cqw; margin-bottom: 2.4cqw; }
+    .cs-hours b { font-size: 9cqw; line-height: 1; }
+    .cs-hours span { font-size: 4.6cqw; font-weight: 700; }
+    .cs-holes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1cqw; }
+    .cs-holes i { aspect-ratio: 1; border-radius: 50%; border: 0.5cqw solid #4A5D78; }
+    .cs-holes i.used { background: #4A5D78; }
+    .cs-brand {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      writing-mode: vertical-rl; font-size: 4.6cqw; font-weight: 800; letter-spacing: 0.2em; color: #9AAABD;
+    }
+
+    /* กล่องวิธีจ่ายเงิน */
+    .cs-pay {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 28px 32px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-card);
+    }
+    .cs-pay h2 { margin: 0 0 6px; font-size: 22px; color: var(--ink); }
+    .cs-pay p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-secondary); }
+    .cs-pay a {
+      display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px;
+      background: #FFFFFF; color: #08101E; font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .cs-heading { font-size: 40px; }
+      .cs-group-head h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Udefined Tech Academy หน้าแรก">
+        <img src="images/logo.jpg" alt="" class="brand-logo">
+        <span class="brand-name">UDEFINED <small>TECH ACADEMY</small></span>
+      </a>
+      <div class="header-controls">
+        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+          <a href="index.html">หน้าแรก</a>
+          <a class="active" href="courses.html" aria-current="page">คอร์สเรียน</a>
+          <a href="index.html#activity-camps">ค่ายกิจกรรม</a>
+          <a href="ebook.html">หนังสือดิจิทัล</a>
+          <a href="quotation.html">ขอใบเสนอราคา</a>
+          <a class="nav-cta" href="register.html">สมัครเข้าร่วม</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-section">
+      <div class="container">
+
+        <div class="cs-top">
+          <div>
+            <h1 class="cs-heading">คอร์สเรียน</h1>
+            <p class="cs-intro">เขียนโค้ด หุ่นยนต์ ติวสอบ และภาษา เลือกคอร์สที่ตรงเป้าหมายของคุณได้เลย</p>
+          </div>
+          <nav class="cs-jump" aria-label="ไปที่กลุ่มคอร์ส">
+            <a href="#code">เขียนโค้ดและหุ่นยนต์</a>
+            <a href="#exam">ติวสอบและภาษา</a>
+          </nav>
+        </div>
+
+        <!-- =========================================================
+             วิธีแก้คอร์ส: แต่ละคอร์สคือหนึ่งก้อน <article> ... </article>
+             เพิ่มคอร์สใหม่: คัดลอกทั้งก้อนแล้ววางต่อในกลุ่มที่ต้องการ
+
+             - data-art   = ลายบนบัตร เลือกได้: code, gifted, port, exam, skills, lang, score
+             - data-hours = จำนวนชั่วโมง (เลข) จะขึ้นเป็นช่องบนบัตร ถ้าไม่มีให้ใส่ 0
+             - --tilt     = มุมเอียงของบัตร (องศา) ให้แต่ละใบต่างกันนิดหน่อยจะดูเป็นธรรมชาติ
+             - cs-title / cs-desc / cs-price = ชื่อ รายละเอียด และราคา
+             - href="register.html" = ลิงก์ตอนกดการ์ด
+             ========================================================= -->
+
+        <section class="cs-group" id="code" aria-labelledby="code-title">
+          <div class="cs-group-head">
+            <h2 id="code-title">เขียนโค้ดและหุ่นยนต์</h2>
+          </div>
+          <div class="cs-grid">
+            <!-- ===== คอร์ส 1: Basic Coding Newbie ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="code" data-hours="18" style="--tilt: -2deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">Basic Coding Newbie</a></h3>
+              <p class="cs-desc">Scratch, micro:bit และ Arduino Simulator สำหรับประถมและ ม.ต้น</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿9,900</p>
+            </article>
+
+            <!-- ===== คอร์ส 2: Gifted Digital ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="gifted" data-hours="18" style="--tilt: 1.5deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">ติวสอบ Gifted Digital</a></h3>
+              <p class="cs-desc">Robot/Python ปรับพื้นฐานพร้อมส่งแข่ง และติว สอวน.</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿9,900</p>
+            </article>
+
+            <!-- ===== คอร์ส 3: Port / IT  COM ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="port" data-hours="24" style="--tilt: -1deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">ติวทำ Port และติวสาย IT COM</a></h3>
+              <p class="cs-desc">Robot/Python พร้อมทำพอร์ตยื่นคณะสาย IT  COM</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿12,000</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="cs-group" id="exam" aria-labelledby="exam-title">
+          <div class="cs-group-head">
+            <h2 id="exam-title">ติวสอบและภาษา</h2>
+          </div>
+          <div class="cs-grid">
+            <!-- ===== คอร์ส 4: ติวสอบเข้า ม.4 และมหาวิทยาลัย ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="exam" data-hours="0" style="--tilt: 1deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">ติวสอบเข้า ม.4 และมหาวิทยาลัย</a></h3>
+              <p class="cs-desc">GAT/PAT, A-Level และปรับพื้นฐานทุกระดับชั้น</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
+            </article>
+
+            <!-- ===== คอร์ส 5: ภาษาอังกฤษ ม.ปลาย ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="score" data-hours="0" style="--tilt: -2deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">ภาษาอังกฤษ ม.ปลาย</a></h3>
+              <p class="cs-desc">ติวสอบ IELTS, TOEFL และ TOEIC</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
+            </article>
+
+            <!-- ===== คอร์ส 6: ภาษาอังกฤษ 4 Skills ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="skills" data-hours="0" style="--tilt: 2deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">ภาษาอังกฤษ 4 Skills</a></h3>
+              <p class="cs-desc">Listening, Writing, Reading และ Speaking</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
+            </article>
+
+            <!-- ===== คอร์ส 7: ภาษาที่ 3 ===== -->
+            <article class="cs-card">
+              <a class="cs-ticket" href="register.html" data-art="lang" data-hours="0" style="--tilt: -1.5deg;" tabindex="-1" aria-hidden="true">
+                <span class="cs-ticket-art"></span>
+                <span class="cs-ticket-stub"></span>
+              </a>
+              <h3 class="cs-title"><a href="register.html">ภาษาที่ 3</a></h3>
+              <p class="cs-desc">ภาษาจีน และภาษาอังกฤษ</p>
+              <p class="cs-price"><small>เริ่มต้น</small>฿6,000</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="cs-pay">
+          <div>
+            <h2>ค่าเรียนจ่ายยังไง</h2>
+            <p>ชำระค่าเรียนก่อนเริ่มเรียน แล้วหักตามจำนวนชั่วโมงที่เรียนจริง</p>
+          </div>
+          <a href="https://line.me/R/ti/p/@udefined" target="_blank" rel="noopener noreferrer">ถามทีมงานทาง LINE</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Udefined Tech Academy. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about-us.html" class="to-top">เกี่ยวกับเรา</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+  <!-- วาดลายบนบัตรและช่องชั่วโมง (ไม่ต้องแก้ส่วนนี้) -->
+  <script>
+    (function () {
+      var ART = {
+        code: '<text x="150" y="215" text-anchor="middle" font-size="118" font-weight="800" fill="#001829">&lt;/&gt;</text>',
+        gifted: '<g fill="#001829"><rect x="140" y="60" width="20" height="26"/><rect x="132" y="48" width="36" height="16"/><rect x="70" y="90" width="160" height="120" rx="6"/><rect x="52" y="122" width="18" height="52"/><rect x="230" y="122" width="18" height="52"/></g><rect x="88" y="108" width="124" height="84" fill="#E7EEF5"/><g fill="#001829"><rect x="112" y="128" width="20" height="28"/><rect x="168" y="128" width="20" height="28"/><rect x="132" y="168" width="36" height="8"/></g>',
+        port: '<text x="30" y="160" font-size="104" font-weight="800" fill="#001829">IT</text><text x="30" y="252" font-size="96" font-weight="800" fill="#001829">COM</text>',
+        exam: '<g transform="rotate(-8 170 170)"><rect x="70" y="50" width="200" height="230" rx="6" fill="#F4F8FC"/><g fill="none" stroke="#7FA6C8" stroke-width="2.2">' +
+          [92, 128, 164, 200, 236].map(function (y) { return [110, 144, 178, 212].map(function (x) { return '<circle cx="' + x + '" cy="' + y + '" r="11"/>'; }).join(""); }).join("") +
+          '</g><g fill="#F87015"><circle cx="144" cy="92" r="11"/><circle cx="212" cy="128" r="11"/><circle cx="110" cy="164" r="11"/><circle cx="178" cy="200" r="11"/><circle cx="144" cy="236" r="11"/></g></g>',
+        skills: '<g font-size="64" font-weight="800" text-anchor="middle"><rect x="50" y="60" width="94" height="94" rx="14" fill="#002C4A"/><text x="97" y="130" fill="#F2F7FB">L</text><rect x="156" y="60" width="94" height="94" rx="14" fill="#F87015"/><text x="203" y="130" fill="#001829">W</text><rect x="50" y="166" width="94" height="94" rx="14" fill="#002C4A"/><text x="97" y="236" fill="#F2F7FB">R</text><rect x="156" y="166" width="94" height="94" rx="14" fill="#002C4A"/><text x="203" y="236" fill="#F2F7FB">S</text></g>',
+        lang: '<rect x="28" y="56" width="170" height="64" rx="32" fill="#002C4A"/><path d="M60 118l-8 22 24-20z" fill="#002C4A"/><text x="113" y="100" text-anchor="middle" font-size="32" font-weight="800" fill="#F2F7FB">Hello</text><rect x="104" y="140" width="168" height="66" rx="33" fill="#F87015"/><path d="M240 204l10 22-24-20z" fill="#F87015"/><text x="188" y="185" text-anchor="middle" font-size="36" font-weight="800" fill="#001829">你好</text><rect x="40" y="226" width="176" height="60" rx="30" fill="#FFFFFF" stroke="#002C4A" stroke-width="3"/><text x="128" y="266" text-anchor="middle" font-size="30" font-weight="700" fill="#002C4A">สวัสดี</text>',
+        score: '<g font-size="17" font-weight="700" text-anchor="middle" fill="#185FA5"><rect x="36" y="200" width="38" height="60" rx="5" fill="#B5D4F4"/><text x="55" y="285">5.5</text><rect x="82" y="170" width="38" height="90" rx="5" fill="#B5D4F4"/><text x="101" y="285">6.0</text><rect x="128" y="136" width="38" height="124" rx="5" fill="#B5D4F4"/><text x="147" y="285">6.5</text><rect x="174" y="96" width="44" height="164" rx="6" fill="#F87015"/><text x="196" y="285" fill="#C2410C">7.0</text><rect x="226" y="116" width="38" height="144" rx="5" fill="#B5D4F4"/><text x="245" y="285">7.5</text></g><text x="36" y="84" font-size="44" font-weight="800" fill="#002C4A">IELTS</text>'
+      };
+
+      document.querySelectorAll(".cs-ticket").forEach(function (ticket) {
+        var art = ticket.querySelector(".cs-ticket-art");
+        var stub = ticket.querySelector(".cs-ticket-stub");
+        var key = ticket.dataset.art;
+        if (art && ART[key]) {
+          art.innerHTML = '<svg viewBox="20 40 260 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + ART[key] + "</svg>";
+        }
+        var hours = parseInt(ticket.dataset.hours, 10) || 0;
+        if (!stub) return;
+        if (hours > 0) {
+          var holes = "";
+          for (var i = 0; i < hours; i++) holes += i < 3 ? '<i class="used"></i>' : "<i></i>";
+          stub.innerHTML = '<span class="cs-hours"><b>' + hours + "</b><span>ชม.</span></span>" + '<span class="cs-holes">' + holes + "</span>";
+        } else {
+          stub.innerHTML = '<span class="cs-brand">UDEFINED</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
